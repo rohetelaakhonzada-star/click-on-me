@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>I Love You</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff0f5;
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .slide {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      animation: bloom 0.7s ease-in-out;
+    }
+
+    .slide.active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin: 20px 0;
+      color: #d63384;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1em;
+      background-color: #ffc0cb;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff91a4;
+    }
+
+    img.bouquet {
+      max-width: 80%;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    img.cat-corner {
+      position: fixed;
+      width: 80px;
+      bottom: 0;
+      z-index: 1;
+      opacity: 0.8;
+    }
+
+    .cat-left {
+      left: 0;
+    }
+    .cat-right {
+      right: 0;
+    }
+
+    @keyframes bloom {
+      0% { opacity: 0; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorative Cats -->
+  <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Cat02.jpg" class="cat-corner cat-left" alt="Cat">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Cat02.jpg" class="cat-corner cat-right" alt="Cat">
+
+  <div class="slide active" id="slide1">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Lavender_and_Hibiscus_flowers.jpg" class="bouquet" alt="Hibiscus and Lavender Bouquet">
+    <h1>i love you sosososo much</h1>
+    <button onclick="nextSlide()">why</button>
+  </div>
+
+  <div class="slide" id="slide2">
+    <h1>because you’ve been kind to me and made me not feel ugly</h1>
+    <button onclick="nextSlide()">another reason</button>
+    <button onclick="prevSlide()">back</button>
+  </div>
+
+  <div class="slide" id="slide3">
+    <h1>your happiness makes everything better and it’s important</h1>
+    <button onclick="nextSlide()">another reason</button>
+    <button onclick="prevSlide()">back</button>
+  </div>
+
+  <div class="slide" id="slide4">
+    <h1>you’re everything to me my heart and soul</h1>
+    <button onclick="nextSlide()">another reason</button>
+    <button onclick="prevSlide()">back</button>
+  </div>
+
+  <div class="slide" id="slide5">
+    <h1>you’ve always been nice to me, even when i didn’t really deserve it</h1>
+    <button onclick="nextSlide()">another reason</button>
+    <button onclick="prevSlide()">back</button>
+  </div>
+
+  <div class="slide" id="slide6">
+    <h1>you always gave me multiple chances and i’m truly thankful for it</h1>
+    <button onclick="nextSlide()">another reason</button>
+    <button onclick="prevSlide()">back</button>
+  </div>
+
+  <div class="slide" id="slide7">
+    <h1>you’re beautiful and pretty not just your look, your soul is beautiful</h1>
+    <button onclick="nextSlide()">another reason</button>
+    <button onclick="prevSlide()">back</button>
+  </div>
+
+  <div class="slide" id="slide8">
+    <h1>other than my parents, you’re the only person who says i have a good heart and that i’m a good person</h1>
+    <button onclick="nextSlide()">another reason</button>
+    <button onclick="prevSlide()">back</button>
+  </div>
+
+  <div class="slide" id="slide9">
+    <h1>you always keep your promises to me, even though i don’t always do the same but i really try</h1>
+    <button onclick="nextSlide()">last thing</button>
+    <button onclick="prevSlide()">back</button>
+  </div>
+
+  <div class="slide" id="slide10">
+    <h1>don’t ever leave me, because i won’t ever leave you</h1>
+    <button onclick="prevSlide()">back</button>
+  </div>
+
+  <script>
+    let currentSlide = 1;
+    const totalSlides = 10;
+
+    function showSlide(n) {
+      document.querySelectorAll('.slide').forEach(slide => slide.classList.remove('active'));
+      document.getElementById('slide' + n).classList.add('active');
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides) {
+        currentSlide++;
+        showSlide(currentSlide);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        showSlide(currentSlide);
+      }
+    }
+  </script>
+
+</body>
+</html>
